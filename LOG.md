@@ -186,3 +186,10 @@ Facts only: commands, numbers, decisions. Newest entries at the end.
   would not fit for (a). There are no expected numbers for (d) to (g).
 - Side test, script not kept: stage 1 with the Penelope physics list gives the same mu as with
   the Livermore list, within the statistical error of 0.3 %.
+
+### Final test from a clean clone
+- New clone of commit de37c52 from GitHub, new environment, same machine as the runs. setup.sh
+  156 s, run.sh 124 s. Then run 32 of each of the seven sets of stage 4, stage0.py to stage4.py,
+  and `stage3.py --runs 32`.
+- All these files were written again and are byte for byte the same: `git status` stays empty.
+- Not repeated: the other runs of stage 4.

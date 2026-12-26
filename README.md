@@ -47,7 +47,8 @@ published curve in percent, with our statistical error:
   same: from 3 to 5 cm ours is lower, by 3 to 6 times our statistical error. So this is not
   noise of our runs.
 - In the plan, the photons start on one line on one side of the silver rod. This is a shortcut.
-  With 16 lines all around the rod we see no change that is larger than the statistical error.
+  With 16 lines all around the rod, $g_L$ at the six radii changes by less than 0.4 %. That is
+  within the statistical error.
 - At 5 cm there is not much room left: the difference is about 2 %, and 8 runs have an error of
   0.7 % there. So another set of 8 runs can miss the limit of 3 % by chance (`LOG.md` has an
   estimate of how often).
