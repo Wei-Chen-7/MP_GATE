@@ -92,7 +92,8 @@ def add_real_seed(sim, mother):
             centre = (1.325 + z_end) / 2 if body == "layer" else 0
             cone.translation = [0, 0, side * (centre + shift) * mm]
 
-    # The photons start inside the layer. Shares: the areas of side, cut and end faces.
+    # The photons start inside the layer. Shares: the areas of side, cut and end faces. Side
+    # and cut are lines on one side of the rod, like in the simple seed.
     cut_length = 0.075 * np.sqrt(2)
     areas = {"side": 2 * np.pi * 0.25 * 2.65,
              "cut": np.pi * (0.25 + 0.175) * cut_length,

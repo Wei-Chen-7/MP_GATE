@@ -5,8 +5,10 @@ the radial dose function $g_L(r)$ of the brachytherapy seed 6711, from 0.5 to 5 
 water. Nothing here is new. The same seed has been simulated with GATE before:
 https://doi.org/10.3390/cancers13215315.
 
-$$g_L(r) = \frac{D(r)\,/\,G_L(r)}{D(r_0)\,/\,G_L(r_0)}, \qquad r_0 = 1\ \text{cm}, \qquad
-G_L(r) = \frac{2\arctan(L/2r)}{L\,r}$$
+```math
+g_L(r) = \frac{D(r) / G_L(r)}{D(r_0) / G_L(r_0)}, \qquad r_0 = 1\ \text{cm}, \qquad
+G_L(r) = \frac{2 \arctan(L / 2r)}{L r}
+```
 
 $D(r)$ is the dose at the side of the seed. $G_L$ is the pure geometry of a line of length
 $L$. What is left in $g_L$ is absorption and scatter in the water.
