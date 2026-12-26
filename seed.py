@@ -25,6 +25,7 @@ BASE = {
     "fluorescence": True,
     "physics_list": "G4EmLivermorePhysics",
     "ball_cm": 15,
+    "source_lines": 1,
 }
 VARIANTS = {
     "base": {},
@@ -33,6 +34,7 @@ VARIANTS = {
     "real_6711": {"seed": "real"},
     "penelope": {"physics_list": "G4EmPenelopePhysics"},
     "ball_30cm": {"ball_cm": 30},
+    "source_ring": {"source_lines": 16},
 }
 
 # Photons of I-125: energy in keV and photons per decay. Seltzer et al. (NIST), J. Res.
@@ -65,8 +67,10 @@ sim.world.material = "G4_Galactic"
 ball = sim.add_volume("Sphere", "ball")
 ball.rmax = settings["ball_cm"] * cm
 ball.material = "G4_WATER"
-add_seed = add_simple_seed if settings["seed"] == "simple" else add_real_seed
-source_pieces = add_seed(sim, "ball")
+if settings["seed"] == "simple":
+    source_pieces = add_simple_seed(sim, "ball", settings["source_lines"])
+else:
+    source_pieces = add_real_seed(sim, "ball")
 
 # Physics.
 physics = sim.physics_manager

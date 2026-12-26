@@ -25,16 +25,23 @@ def add_cylinder(sim, name, mother, material, radius, half_length, inner_radius=
     cylinder.translation = [0, 0, z * mm]
 
 
-def add_simple_seed(sim, mother):
+def add_simple_seed(sim, mother, n_lines=1):
     """The seed of the plan: three cylinders, one inside the other."""
     add_cylinder(sim, "capsule", mother, "G4_Ti", radius=0.40, half_length=2.25)
     add_cylinder(sim, "gas", "capsule", "G4_AIR", radius=0.35, half_length=1.85)
     add_cylinder(sim, "rod", "gas", "G4_Ag", radius=0.25, half_length=1.50)
-    # A line beside the rod, 0.0015 mm outside the silver. One line is enough, because
-    # we average the dose over the whole ring around the seed. A box takes FULL lengths.
-    # (Trap in GATE 10.1.2: a "cylinder" source with radius 0 becomes a point, no error.)
-    line = {"type": "box", "size": [0, 0, 3.00 * mm], "translation": [0.2515 * mm, 0, 0]}
-    return [{"share": 1.0, "position": line}]
+    # The source is a line beside the rod, 0.0015 mm outside the silver. The plan has one
+    # line. That should be enough, because we average the dose over the whole ring around
+    # the seed. Stage 4 tests it with 16 lines, spread evenly around the rod.
+    pieces = []
+    for number in range(n_lines):
+        angle = 2 * np.pi * number / n_lines
+        place = [0.2515 * np.cos(angle) * mm, 0.2515 * np.sin(angle) * mm, 0]
+        # A box takes FULL lengths. Trap in GATE 10.1.2: a "cylinder" source with radius 0
+        # gives a point, not a line, and no error message.
+        line = {"type": "box", "size": [0, 0, 3.00 * mm], "translation": place}
+        pieces.append({"share": 1 / n_lines, "position": line})
+    return pieces
 
 
 def add_real_seed(sim, mother):

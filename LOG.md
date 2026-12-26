@@ -110,3 +110,18 @@ Facts only: commands, numbers, decisions. Newest entries at the end.
   of 0.7 %. It stays in the figure.
 - The number of runs for this figure (8) was fixed in run.sh before the first result.
 - Main figure: figures/g_L.png. All 46 radii: results/stage3.csv.
+
+### Stage 4: started
+- 32 runs of 8e6 photons (seeds 1 to 32) of the plan's seed and of each change, 4 at a time.
+- Runs 9 to 32 of the plan's seed also test the error bars of stage 3. Runs 1 to 8 against runs
+  9 to 32: the differences are as large as the error bars say (rms 0.8 error bars, largest
+  2.0). With all 32 runs no radius is outside 3 %, also not 4.2 cm.
+- With 32 runs the differences from the published curve at 0.5, 1.5, 2, 3, 4, 5 cm are +0.6,
+  -0.1, -0.3, -0.9, -1.7, -2.1 %, with errors of 0.2 to 0.33 %. So at 3 to 5 cm there is a small
+  difference that is not noise. The main figure keeps its 8 runs.
+- One change is added to the plan, (g): photons start on 16 lines around the rod instead of
+  one line on one side. Reason: a ring of square voxels is not a perfect circle, and with one
+  line the rod shades one side. A calculation without random numbers (sharp shadow, no
+  scatter) gives an error of up to 0.6 % at the six radii. The run will show the real size.
+- For the plan's seed the changed seed.py and geometry.py give exactly the same table as
+  before (tested with 2e5 photons).
