@@ -158,3 +158,14 @@ Facts only: commands, numbers, decisions. Newest entries at the end.
 - Correction: the calculation without random numbers for one line against a full ring depends
   strongly on the exact edge of the shadow. A better version (rays through the rod and the
   capsule, no scatter in water) gives other signs and up to 1.7 % at 0.5 cm. So only the runs count.
+
+### Stage 4: change (g), source on 16 lines around the rod (32 runs, seeds 1 to 32)
+- 16 lines divided by one line, g_L at the six radii: +0.2 +- 0.3, -0.1 +- 0.4, 0.0 +- 0.4, -0.4 +-
+  0.4, +0.2 +- 0.4, -0.3 +- 0.5 %. Mean from 3 to 5 cm: 0.0 +- 0.2 %. So we see no effect of the
+  shortcut. The fresh-eyes session, with other seeds, saw a change of 0.2 to 0.7 % that was at
+  most 1.8 error bars.
+- Distance to the published curve with 16 lines: +0.8, -0.2, -0.3, -1.3, -1.5, -2.4 %, errors 0.2 to
+  0.4 %. No radius is outside 3 %.
+- How safe is a pass with 8 runs? 20000 random draws of 8 out of the 32 runs: 93 % pass the check of
+  stage 3 with one line, 71 % with 16 lines. The others are too far from the curve at one
+  radius, or have an error above 1 %.
