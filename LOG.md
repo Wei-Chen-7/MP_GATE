@@ -78,3 +78,25 @@ Facts only: commands, numbers, decisions. Newest entries at the end.
 - Numbers: results/stage1.json, results/stage1_dose.csv. Figure: figures/stage1.png. They
   are not repeated here, because the student has not made the paper calculation yet.
 - The script ran twice: identical numbers.
+
+### Stage 2: the seed, tg43.py, geometry.py, seed.py
+- Tests before the first long run (small runs, scripts not kept):
+  - Straight rays through both seeds, and the volume of every piece of the way: radii and
+    lengths are the ones in the plan (simple seed) and on the Carleton page (real seed). No
+    overlap.
+  - Start points of 50000 photons, read back from the simulation. Simple seed: a line at
+    x = 0.2515 mm from z = -1.5 to 1.5 mm. Real seed: all inside the layer on the rod.
+  - Silver x rays of 22 and 25 keV leave the seed when fluorescence is on, and are gone
+    when it is off.
+  - The dose grid is centred on the seed: first voxel centre at -60.75 mm, step 0.5 mm.
+- These tests found two mistakes of Claude. GATE 10.1.2 gave no error for either of them:
+  - a source of type "cylinder" with radius 0 is a point, not a line. Now it is a "box" with
+    two sides of 0;
+  - a cone (`Cons`) is by default only 45 degrees wide. Now `dphi` is 360 degrees.
+- Check (a): G_L times r^2 is 0.9715 at 0.5 cm, 0.9926 at 1 cm, 0.99993 at 10 cm. G_L equals the
+  mean of 1 / distance^2 over the line, to 3e-12. Passed.
+- Check (b): one run of 8e6 photons (seed 1, about 55 s with four runs at a time) lies within
+  1.9 % of the published curve at the six radii. Numbers: results/stage2.json. Figure:
+  figures/stage2.png.
+- The published formula and the published table agree within 0.6 % from 0.5 to 5 cm. We compare
+  with the formula, as the plan says.

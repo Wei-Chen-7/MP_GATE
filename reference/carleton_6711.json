@@ -1,0 +1,16 @@
+{
+  "what": "Published radial dose function g_L(r) of the Amersham OncoSeed 6711, calculated with EGSnrc",
+  "authors": "R. E. P. Taylor and D. W. O. Rogers, Carleton Laboratory for Radiotherapy Physics",
+  "paper": "Med. Phys. 35, 4228-4241 (2008)",
+  "url_formula": "https://physics.carleton.ca/clrp/seed_database/I125/OncoSeed_6711",
+  "url_table": "https://physics.carleton.ca/sites/default/files/clrp/databases/seed/I125/data_files/OncoSeed_6711_gofr.html",
+  "read_on": "2026-12-26",
+  "active_length_cm": 0.28,
+  "formula": "g_L(r) = (a0/r^2 + a1/r + a2 + a3 r + a4 r^2 + a5 r^3) exp(-a6 r), r in cm",
+  "a": [0.00059638, -0.01336, 1.1634, 0.4071, -0.0055487, 0.0017421, 0.4408],
+  "valid_from_cm": 0.05,
+  "valid_to_cm": 10.0,
+  "table_r_cm": [0.05, 0.06, 0.07, 0.08, 0.09, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8, 0.9, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0],
+  "table_g_L": [1.139, 1.094, 1.08, 1.077, 1.078, 1.08, 1.089, 1.096, 1.096, 1.093, 1.086, 1.075, 1.062, 1.048, 1.042, 1.035, 1.018, 0.998, 0.909, 0.813, 0.721, 0.633, 0.557, 0.484, 0.419, 0.361, 0.313, 0.269, 0.231, 0.198, 0.171, 0.146, 0.125, 0.107, 0.0914, 0.0775],
+  "table_uncertainty_percent": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.09, 0.11, 0.13, 0.14, 0.15, 0.17, 0.0, 0.12, 0.17, 0.22, 0.28, 0.35, 0.43, 0.52, 0.62, 0.37, 0.43, 0.5, 0.58, 0.67, 0.76, 0.88, 1.01, 1.14, 1.3]
+}
