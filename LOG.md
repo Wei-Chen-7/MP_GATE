@@ -125,3 +125,7 @@ Facts only: commands, numbers, decisions. Newest entries at the end.
   scatter) gives an error of up to 0.6 % at the six radii. The run will show the real size.
 - For the plan's seed the changed seed.py and geometry.py give exactly the same table as
   before (tested with 2e5 photons).
+- `stage3.py --runs 32` does the checks of stage 3 with all 32 runs: passed at all six radii.
+  Largest error 0.33 % there, 0.44 % at any radius. Numbers: results/stage3_32_runs.json. Figure:
+  figures/g_L_32_runs.png. With 8 runs the script still writes exactly the same three files.
+- Fresh-eyes test started in a new session, from commit 2713656. It has its own machine.

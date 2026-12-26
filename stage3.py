@@ -7,8 +7,13 @@ at most 3 %.
 
 run.sh makes the 8 runs and then starts this script. By hand:  venv/bin/python stage3.py
 It writes results/stage3.csv, results/stage3.json and figures/g_L.png.
+
+The repository also holds the tables of runs 9 to 32 (made for stage 4). To see what more runs
+change:  venv/bin/python stage3.py --runs 32
+Then the names of the three files end in _32_runs.
 """
 
+import argparse
 import json
 from pathlib import Path
 
@@ -17,21 +22,24 @@ import numpy as np
 
 from tg43 import CHECK_CM, RADII_CM, g_L, g_published
 
-RUNS = range(1, 9)
+parser = argparse.ArgumentParser()
+parser.add_argument("--runs", type=int, default=8)
+n_runs = parser.parse_args().runs
+ending = "" if n_runs == 8 else f"_{n_runs}_runs"
 
 # One g_L curve per run: each run is divided by its own value at 1 cm.
 curves = np.array([
     g_L(np.loadtxt(f"results/runs/base/{run:02d}.csv", delimiter=",", skiprows=1)[:, 1])
-    for run in RUNS
+    for run in range(1, n_runs + 1)
 ])
 mean = curves.mean(axis=0)
-error = curves.std(axis=0, ddof=1) / np.sqrt(len(RUNS))
+error = curves.std(axis=0, ddof=1) / np.sqrt(n_runs)
 
 published = g_published(RADII_CM)
 ratio = mean / published
 ratio_error = error / published
 
-np.savetxt("results/stage3.csv",
+np.savetxt(f"results/stage3{ending}.csv",
            np.column_stack([RADII_CM, mean, error, published, ratio, ratio_error]),
            delimiter=",", fmt=["%.1f"] + ["%.5f"] * 5, comments="",
            header="r_cm,g_L,error,published,ratio,ratio_error")
@@ -57,8 +65,8 @@ outside = np.abs(ratio - 1) > 0.03
 print(f"all {len(RADII_CM)} radii: largest error {100 * (error / mean).max():.2f} %, "
       f"outside 3 %: {outside.sum()} point(s) {RADII_CM[outside].tolist()}")
 
-Path("results/stage3.json").write_text(json.dumps({
-    "runs": len(RUNS), "photons_per_run": 8_000_000,
+Path(f"results/stage3{ending}.json").write_text(json.dumps({
+    "runs": n_runs, "photons_per_run": 8_000_000,
     "limit_error_percent": 1, "limit_difference_percent": 3,
     "checks": checks, "all_passed": all_passed,
     "all_radii": {"points": len(RADII_CM),
@@ -72,7 +80,7 @@ fig, (top, bottom) = plt.subplots(2, 1, sharex=True, figsize=(6.4, 6.4), layout=
 line = np.linspace(0.4, 5.1, 200)
 top.plot(line, g_published(line), color="0.35", linewidth=2, label="published: Carleton, EGSnrc")
 top.errorbar(RADII_CM, mean, error, fmt="o", color="#257de0", markersize=4, linewidth=1,
-             label="this project: GATE 10, 8 runs")
+             label=f"this project: GATE 10, {n_runs} runs")
 top.set(ylim=(0, 1.2), ylabel=r"radial dose function $g_L(r)$", title="I-125 seed 6711 in water")
 top.legend()
 
@@ -81,7 +89,7 @@ bottom.axhline(1, color="0.35", linewidth=2)
 bottom.errorbar(RADII_CM, ratio, ratio_error, fmt="o", color="#257de0", markersize=4, linewidth=1)
 bottom.set(xlim=(0.3, 5.2), ylim=(0.94, 1.06), xlabel="r (cm)", ylabel="GATE / published",
            yticks=[0.94, 0.97, 1.00, 1.03, 1.06])
-fig.savefig("figures/g_L.png", dpi=200)
+fig.savefig(f"figures/g_L{ending}.png", dpi=200)
 
 print("all checks of stage 3:", "passed" if all_passed else "FAILED")
 if not all_passed:

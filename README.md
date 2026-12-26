@@ -30,6 +30,11 @@ to the published curve at most 3 %. All six pass (8 runs of 8 million photons):
 The figure shows 46 radii. 45 of them are within 3 %. The point at 4.2 cm is 3.2 % too
 low, with a statistical error of 0.7 %.
 
+Four times as many runs (`venv/bin/python stage3.py --runs 32`, numbers in
+`results/stage3_32_runs.json`) bring all 46 radii inside 3 %. They also show that the two curves
+are not quite the same: at 5 cm ours is 2.1 % lower, with a statistical error of only 0.3 %.
+This is a real difference between the two simulations, not noise.
+
 ## Run it
 
 You need Linux, [uv](https://docs.astral.sh/uv/), 8 GB of free disk and internet: the first

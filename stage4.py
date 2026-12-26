@@ -102,5 +102,6 @@ for ax in axes[:, 0]:
     ax.set_ylabel("change of $g_L$ (%)")
 for ax in [*axes[1, :3], axes[0, 3]]:
     ax.set_xlabel("r (cm)")
+    ax.tick_params(labelbottom=True)
 fig.savefig("figures/stage4.png", dpi=200)
 print("stage 4: see results/stage4.md and figures/stage4.png")
