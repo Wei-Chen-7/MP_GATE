@@ -52,3 +52,29 @@ Facts only: commands, numbers, decisions. Newest entries at the end.
   are not open to this session). The student has to do it on GitHub.
 - Pull request 1 opened, `claude/sharp-planck-h1g5xl` into `main`: 7 files, no conflict.
   https://github.com/Wei-Chen-7/MP_GATE/pull/1
+
+### Decision of the student: run everything at once
+- The student wrote: start stage 1 today and, if possible, run the whole project to the
+  end. So on this day the rule "one stage at a time, then stop" does not hold.
+- What follows from it: Claude also wrote the parts marked [ME] (tg43.py, geometry.py; it
+  says so at the top of both files), and the runs were made BEFORE the student gave a
+  prediction. The student's own versions, predictions and answers are still open. They
+  are listed in STATUS.md.
+
+### Sources, opened today
+- Photon energies and intensities of I-125: the five lines in CLAUDE.md are identical to
+  table 5 of Seltzer et al. (NIST), J. Res. Natl. Inst. Stand. Technol. 108, 337 (2003),
+  https://doi.org/10.6028/jres.108.030 (open copy: PMC4847582). So we do not need the PDF
+  of TG-43U1 for them.
+- Published curve: the seven coefficients and the table of g_L were cut out of the two
+  Carleton pages by a script, not typed: reference/carleton_6711.json. Both pages show the
+  same coefficients. The table is for an active length of 2.80 mm.
+- TG-43U1 from the AAPM site: refused (HTTP 403):
+  https://www.aapm.org/pubs/reports/RPT_84.pdf
+
+### Stage 1: point source of 30 keV in a ball of water, 1e6 photons, seed 11
+- Command: `venv/bin/python stage1.py`, 12 s.
+- Check (a), energy balance: passed. Check (b), mu within 2 % of NIST: passed.
+- Numbers: results/stage1.json, results/stage1_dose.csv. Figure: figures/stage1.png. They
+  are not repeated here, because the student has not made the paper calculation yet.
+- The script ran twice: identical numbers.

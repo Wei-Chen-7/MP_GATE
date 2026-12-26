@@ -1,0 +1,21 @@
+{
+  "photons": 1000000,
+  "random_seed": 11,
+  "energy_sent_keV": 30000000.0,
+  "energy_left_in_water_keV": 29462747.281,
+  "energy_escaped_keV": 537252.719,
+  "left_plus_escaped_over_sent": 1.0,
+  "escaped_fraction_of_energy": 0.017908,
+  "check_a_energy_balance": true,
+  "photons_untouched": 3429,
+  "fraction_untouched": 0.003429,
+  "fraction_untouched_from_NIST_mu": 0.003574,
+  "mu_per_cm": 0.37837,
+  "mu_error_per_cm": 0.00114,
+  "mu_NIST_per_cm": 0.3756,
+  "mu_over_NIST": 1.0074,
+  "check_b_mu_within_2_percent": true,
+  "first_shell_4pi_rho_r2_D_over_NE_per_cm": 0.16107,
+  "first_shell_error_per_cm": 0.00135,
+  "mu_en_NIST_per_cm": 0.1557
+}
