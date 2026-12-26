@@ -20,7 +20,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from tg43 import CHECK_CM, RADII_CM, g_L, g_published
+from tg43 import CHECK_CM, R0_CM, RADII_CM, g_L, g_published
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--runs", type=int, default=8)
@@ -60,19 +60,22 @@ for r in CHECK_CM:
           f"{difference_percent:+5.2f} %    {'passed' if passed else 'FAILED'}")
 all_passed = all(check["passed"] for check in checks)
 
-# Not part of the check, but worth knowing: how do all 46 radii do?
+# Not part of the check, but worth knowing: how do all other radii do? Without 1 cm, where g_L
+# is 1 by definition.
+others = RADII_CM != R0_CM
 outside = np.abs(ratio - 1) > 0.03
-print(f"all {len(RADII_CM)} radii: largest error {100 * (error / mean).max():.2f} %, "
+print(f"all {others.sum()} radii except 1 cm: largest error {100 * (error / mean).max():.2f} %, "
       f"outside 3 %: {outside.sum()} point(s) {RADII_CM[outside].tolist()}")
 
 Path(f"results/stage3{ending}.json").write_text(json.dumps({
     "runs": n_runs, "photons_per_run": 8_000_000,
     "limit_error_percent": 1, "limit_difference_percent": 3,
     "checks": checks, "all_passed": all_passed,
-    "all_radii": {"points": len(RADII_CM),
-                  "largest_error_percent": round(float(100 * (error / mean).max()), 2),
-                  "largest_difference_percent": round(float(100 * np.abs(ratio - 1).max()), 2),
-                  "radii_outside_3_percent_cm": RADII_CM[outside].tolist()},
+    "all_radii_except_1_cm": {
+        "points": int(others.sum()),
+        "largest_error_percent": round(float(100 * (error / mean).max()), 2),
+        "largest_difference_percent": round(float(100 * np.abs(ratio - 1).max()), 2),
+        "radii_outside_3_percent_cm": RADII_CM[outside].tolist()},
 }, indent=2) + "\n")
 
 fig, (top, bottom) = plt.subplots(2, 1, sharex=True, figsize=(6.4, 6.4), layout="constrained",

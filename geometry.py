@@ -71,12 +71,14 @@ def add_real_seed(sim, mother):
         weld.translation = [0, 0, side * 1.875 * mm]
 
     # The rod in three parts: a straight middle and two cut ends. The layer is a slightly
-    # larger body of the same shape, with the silver inside it.
+    # larger body of the same shape, with the silver inside it. On the 45 degree cut, a layer
+    # of this thickness needs a radius that is larger by thickness * sqrt(2).
     add_cylinder(sim, "layer_middle", "gas", "SilverHalide", radius=0.25 + layer, half_length=1.325)
     add_cylinder(sim, "rod_middle", "layer_middle", "G4_Ag", radius=0.25, half_length=1.325)
     for name, side in [("top", 1), ("bottom", -1)]:
         for body, inside, material, wide, narrow, z_end in [
-            ("layer", "gas", "SilverHalide", 0.25 + layer, 0.1757, 1.40 + layer),
+            ("layer", "gas", "SilverHalide", 0.25 + layer * np.sqrt(2),
+             0.175 + layer * (np.sqrt(2) - 1), 1.40 + layer),
             ("rod", f"layer_{name}", "G4_Ag", 0.25, 0.175, 1.40),
         ]:
             cone = sim.add_volume("Cons", f"{body}_{name}")

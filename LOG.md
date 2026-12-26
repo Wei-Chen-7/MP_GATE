@@ -129,3 +129,32 @@ Facts only: commands, numbers, decisions. Newest entries at the end.
   Largest error 0.33 % there, 0.44 % at any radius. Numbers: results/stage3_32_runs.json. Figure:
   figures/g_L_32_runs.png. With 8 runs the script still writes exactly the same three files.
 - Fresh-eyes test started in a new session, from commit 2713656. It has its own machine.
+
+### Fresh-eyes test: a new session that had not seen the work
+- It cloned commit 2713656 on its own machine and followed the README. setup.sh 2 min 46 s,
+  run.sh 1 min 40 s. All result files and figures came out byte for byte the same.
+- It tried to break the main claim and could not. It compared the coefficients and the table
+  with the Carleton pages, wrote its own analysis of the dose grid, read start points,
+  spectrum, cuts and grid back from the simulation, and made 8 runs with new seeds (101 to
+  108): +0.65, -0.58, -0.87, -1.28, -1.78, -2.23 % at the six radii, errors at most 0.73 %.
+- It found 8 smaller things. What we did with them:
+  1. The README did not say that the difference at 3 to 5 cm is real. Now it does (32 runs).
+  2. One line on one side of the rod seems to hide a part of the difference. With 16 lines its
+     32 runs gave -2.5 +- 0.4 % at 5 cm, and there 2 of its 4 groups of 8 runs were outside 3 %.
+     We make our own runs, change (g), and put the result in the README.
+  3. "The number of runs was fixed before the first result" can not be seen in git, because
+     run.sh and the results are in one commit. That is right. The plan says "at least 4,
+     better 8".
+  4. A quick test with fewer photons could overwrite a real table. Fixed: seed.py writes only
+     full runs of 8e6 photons to results/, all others to output/test_runs.
+  5. The published curve has a statistical error of its own, 0.43 % at 4 cm and 0.62 % at 5 cm.
+     Added to the README.
+  6. The published curve was calculated in a box of water, ours in a ball. Added to the README.
+  7. At 1 cm both curves are 1 by definition, so this point can not fail. Now we count the
+     other 45 radii: 44 are within 3 % with 8 runs, all 45 with 32 runs.
+  8. Real seed: on the cut ends of the rod the layer was only 0.0012 to 0.0017 mm thick, not
+     0.00175. Fixed and measured again with straight rays: 0.00175 mm. The 32 runs of change
+     (d) are made again.
+- Correction: the calculation without random numbers for one line against a full ring depends
+  strongly on the exact edge of the shadow. A better version (rays through the rod and the
+  capsule, no scatter in water) gives other signs and up to 1.7 % at 0.5 cm. So only the runs count.

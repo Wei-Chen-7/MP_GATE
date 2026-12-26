@@ -27,8 +27,9 @@ order. Each one is a good topic for one session.
    explain why the two curves in the figure are different.
 3. Stage 2: draw the seed in cross-section. Write an own G_L(r) and g_L(r), and an own
    geometry. Only then read tg43.py and geometry.py, and compare.
-4. Stage 4: for each change (a) to (g), predict sign and size of the change of g_L, BEFORE
-   opening results/stage4.md. Enter the predictions in stage4.py and in LOG.md.
+4. Stage 4: for each change (a) to (f), predict sign and size of the change of g_L, BEFORE
+   opening results/stage4.md, results/stage4.csv or figures/stage4.png. Enter the predictions
+   in stage4.py and in LOG.md. (Change (g) is a test of our own method. It is in the README.)
 5. The one-page note. Claude only marks unclear sentences and numbers without a source.
 
 ## Questions, 3 for each stage

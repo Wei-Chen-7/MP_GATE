@@ -54,8 +54,8 @@
     }
   ],
   "all_passed": true,
-  "all_radii": {
-    "points": 46,
+  "all_radii_except_1_cm": {
+    "points": 45,
     "largest_error_percent": 0.44,
     "largest_difference_percent": 2.12,
     "radii_outside_3_percent_cm": []

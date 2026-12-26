@@ -3,9 +3,10 @@
     venv/bin/python seed.py --run 1                        the seed of the plan
     venv/bin/python seed.py --run 1 --variant ball_30cm    one thing changed (stage 4)
 
-The number of the run is also its random seed. The result is one small table,
-results/runs/<variant>/<run>.csv: the mean of D / G_L at 46 radii, per photon, in
-keV cm^2 / g. It does not contain g_L yet.
+The number of the run is also its random seed. A full run has 8e6 photons. The result is one
+small table, results/runs/<variant>/<run>.csv: the mean of D / G_L at 46 radii, per photon,
+in keV cm^2 / g. It does not contain g_L yet. For a quick test add  --photons 1e5 ; that table
+goes to output/test_runs.
 """
 
 import argparse
@@ -44,11 +45,12 @@ INTENSITIES = [0.406, 0.757, 0.202, 0.0439, 0.0668]
 
 VOXEL_CM = 0.05
 GRID = [244, 244, 24]  # voxels in x, y, z
+FULL_RUN = 8_000_000  # photons
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--run", type=int, required=True)
 parser.add_argument("--variant", choices=VARIANTS, default="base")
-parser.add_argument("--photons", type=float, default=8e6)
+parser.add_argument("--photons", type=float, default=FULL_RUN)
 args = parser.parse_args()
 settings = BASE | VARIANTS[args.variant]
 
@@ -117,7 +119,8 @@ table = np.column_stack([
     mean_dose_over_G(dose_per_photon, VOXEL_CM, L=0.30),
     mean_dose_over_G(dose_per_photon, VOXEL_CM, L=0.28),
 ])
-folder = Path("results/runs") / args.variant
+# Only full runs go to results/. A quick test with fewer photons must not overwrite them.
+folder = Path("results/runs" if args.photons == FULL_RUN else "output/test_runs") / args.variant
 folder.mkdir(parents=True, exist_ok=True)
 np.savetxt(folder / f"{args.run:02d}.csv", table, delimiter=",", comments="",
            fmt=["%.1f", "%.6e", "%.6e"],

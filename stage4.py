@@ -5,7 +5,7 @@ number i with the change is divided by run number i without it. The mean of the 
 minus 1, is the effect of the change. Its error is the spread of the ratios / sqrt(32).
 
 [ME] The predictions below are the student's: sign and size, written BEFORE the results
-are opened.
+are opened. Change (g) needs none: it tests a shortcut of our own method.
 
 By hand:  venv/bin/python stage4.py
 It writes results/stage4.csv, results/stage4.md and figures/stage4.png.
@@ -30,7 +30,7 @@ CHANGES = [
     ("d", "real 6711 geometry, L = 2.80 mm", "real_6711", 0.28, NOT_YET),
     ("e", "Penelope physics list", "penelope", 0.30, NOT_YET),
     ("f", "water ball of 30 cm, not 15 cm", "ball_30cm", 0.30, NOT_YET),
-    ("g", "source on 16 lines around the rod, not on 1", "source_ring", 0.30, NOT_YET),
+    ("g", "source on 16 lines around the rod, not on 1", "source_ring", 0.30, "(none: test of our method)"),
 ]
 
 
@@ -50,16 +50,19 @@ def percent(ratios):
 
 base = curves("base", 0.30)
 effects = {letter: percent(curves(variant, L) / base) for letter, _, variant, L, _ in CHANGES}
+published = g_published(RADII_CM)
 to_published = {
-    "seed of the plan, L = 3.0 mm": percent(base / g_published(RADII_CM)),
-    "real 6711 geometry, L = 2.80 mm": percent(curves("real_6711", 0.28) / g_published(RADII_CM)),
+    "seed of the plan": percent(base / published),
+    "the same, source on 16 lines": percent(curves("source_ring", 0.30) / published),
+    "real 6711 geometry, L = 2.80 mm": percent(curves("real_6711", 0.28) / published),
 }
 
 # ------------------------------------------------------------------ the tables
 columns = [RADII_CM] + [part for effect in effects.values() for part in effect]
 columns += [part for effect in to_published.values() for part in effect]
 names = [f"{letter}{part}" for letter in effects for part in ("_percent", "_error")]
-names += [f"{seed}_to_published{part}" for seed in ("plan", "real") for part in ("_percent", "_error")]
+names += [f"{seed}_to_published{part}" for seed in ("plan", "16_lines", "real")
+          for part in ("_percent", "_error")]
 np.savetxt("results/stage4.csv", np.column_stack(columns), delimiter=",", comments="",
            fmt=["%.1f"] + ["%.3f"] * (len(columns) - 1), header=",".join(["r_cm"] + names))
 
