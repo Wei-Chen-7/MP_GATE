@@ -30,7 +30,7 @@ CHANGES = [
     ("d", "real 6711 geometry, L = 2.80 mm", "real_6711", 0.28, NOT_YET),
     ("e", "Penelope physics list", "penelope", 0.30, NOT_YET),
     ("f", "water ball of 30 cm, not 15 cm", "ball_30cm", 0.30, NOT_YET),
-    ("g", "source on 16 lines around the rod, not on 1", "source_ring", 0.30, "(none: test of our method)"),
+    ("g", "source on 16 lines around the rod", "source_ring", 0.30, "(none: test of our method)"),
 ]
 
 

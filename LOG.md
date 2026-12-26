@@ -169,3 +169,20 @@ Facts only: commands, numbers, decisions. Newest entries at the end.
 - How safe is a pass with 8 runs? 20000 random draws of 8 out of the 32 runs: 93 % pass the check of
   stage 3 with one line, 71 % with 16 lines. The others are too far from the curve at one
   radius, or have an error above 1 %.
+- Correction to "Stage 4: started": the difference from 3 to 5 cm is not noise of OUR runs. The
+  published curve has a statistical error of its own, 0.3 to 0.6 % there.
+
+### Stage 4: all runs done
+- Commands: seed.py for runs 1 to 32 of the plan's seed and of six changes, 4 at a time, then
+  `venv/bin/python stage4.py`. `bash run_stage4.sh` does all of it in one go. 224 runs of 8e6
+  photons. 57 minutes on 4 cores. No run failed.
+- Numbers: results/stage4.csv and results/stage4.md. Figure: figures/stage4.png. They are not
+  repeated here, because the student has not made the predictions (a) to (f) yet.
+- Change (d) with the corrected layer against the first version: the difference is at most 0.23 %
+  at any radius. So the thin layer had no visible effect.
+- Compared with ANSWERS.md: (a), (b) and (c) have the same signs. The sizes differ by at most 2.3
+  points. One pair of runs scatters by about 2 points at one radius. ANSWERS.md does not say
+  how many runs it used. With 1 or 2 pairs the numbers fit together, with 4 or more they
+  would not fit for (a). There are no expected numbers for (d) to (g).
+- Side test, script not kept: stage 1 with the Penelope physics list gives the same mu as with
+  the Livermore list, within the statistical error of 0.3 %.

@@ -29,13 +29,34 @@ to the published curve at most 3 %. All six pass (8 runs of 8 million photons):
 | 4.0 | 0.4767 | 0.68 % | 0.4821 | -1.1 % | passed |
 | 5.0 | 0.3558 | 0.67 % | 0.3615 | -1.6 % | passed |
 
-The figure shows 46 radii. 45 of them are within 3 %. The point at 4.2 cm is 3.2 % too
-low, with a statistical error of 0.7 %.
+The figure shows 46 radii. At 1 cm both curves are 1 by definition. Of the other 45 points, 44
+are within 3 %. The point at 4.2 cm is 3.2 % too low, with a statistical error of 0.7 %.
 
-Four times as many runs (`venv/bin/python stage3.py --runs 32`, numbers in
-`results/stage3_32_runs.json`) bring all 46 radii inside 3 %. They also show that the two curves
-are not quite the same: at 5 cm ours is 2.1 % lower, with a statistical error of only 0.3 %.
-This is a real difference between the two simulations, not noise.
+## How solid is it?
+
+We tested this with more runs, and with photons from all around the rod. Difference from the
+published curve in percent, with our statistical error:
+
+| | 0.5 cm | 1.5 cm | 2 cm | 3 cm | 4 cm | 5 cm |
+|---|---|---|---|---|---|---|
+| 8 runs (the figure) | +0.5 ± 0.5 | -0.9 ± 0.6 | -0.1 ± 0.6 | -0.7 ± 0.3 | -1.1 ± 0.7 | -1.6 ± 0.7 |
+| 32 runs | +0.6 ± 0.2 | -0.1 ± 0.3 | -0.3 ± 0.3 | -0.9 ± 0.3 | -1.7 ± 0.3 | -2.1 ± 0.3 |
+| 32 runs, source all around the rod | +0.8 ± 0.2 | -0.2 ± 0.3 | -0.3 ± 0.3 | -1.3 ± 0.2 | -1.5 ± 0.3 | -2.4 ± 0.4 |
+
+- More runs bring all 45 points inside 3 %. They also show that the two curves are not quite the
+  same: from 3 to 5 cm ours is lower, by 3 to 6 times our statistical error. So this is not
+  noise of our runs.
+- In the plan, the photons start on one line on one side of the silver rod. This is a shortcut.
+  With 16 lines all around the rod we see no change that is larger than the statistical error.
+- At 5 cm there is not much room left: the difference is about 2 %, and 8 runs have an error of
+  0.7 % there. So another set of 8 runs can miss the limit of 3 % by chance (`LOG.md` has an
+  estimate of how often).
+- A new Claude session that had not seen the work followed the README on another machine, at
+  commit 2713656. It got the same files, byte for byte. It repeated the 8 runs with other
+  random seeds, and all six radii passed again. What it criticised is listed in `LOG.md`.
+
+The numbers are in `results/stage3.json`, `results/stage3_32_runs.json` (made with
+`venv/bin/python stage3.py --runs 32`) and `results/stage4.csv`.
 
 ## Run it
 
@@ -65,6 +86,9 @@ The other stages, one by one:
 | `venv/bin/python stage3.py` | error bars, checks and the main figure (last step of `run.sh`) | 2 s |
 | `bash run_stage4.sh` | changes one thing at a time: 32 runs for each change | 1 h, 4 cores |
 
+The results of stage 4 are in `results/stage4.md`. They are folded there, because the student
+writes down a prediction first.
+
 ## Files
 
 - `seed.py`: one run of the seed. `geometry.py`: its volumes and the source. `tg43.py`: $G_L$,
@@ -77,9 +101,12 @@ The other stages, one by one:
 ## What this does not show
 
 - The published curve is a simulation too (EGSnrc). Agreement means that two codes agree.
-  No measurement is involved.
+  No measurement is involved. The published curve has a statistical error of its own: 0.4 % at
+  4 cm and 0.6 % at 5 cm. We compare with the published formula; the published table differs from
+  it by up to 0.6 %.
 - Our seed is simplified: three cylinders, a silver rod of 3.0 mm and a titanium wall of
-  0.05 mm. The published curve belongs to a rod of 2.80 mm and a wall of 0.07 mm.
+  0.05 mm, in a ball of water with a radius of 15 cm. The published curve belongs to a rod of
+  2.80 mm and a wall of 0.07 mm, in a box of water of 30 x 30 x 30 cm.
 - We tested one direction (the side of the seed), 0.5 to 5 cm, and only the shape of the
   curve. We did not calculate the dose in Gy, or the dose in other directions.
 - Every point is divided by the point at 1 cm. If that point is a little too high, all others

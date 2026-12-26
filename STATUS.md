@@ -3,8 +3,8 @@
 Last update: 2026-12-26
 
 ## Where we are
-The student asked to run the whole project in one go. Stages 0 to 3 are done, the runs of
-stage 4 are going on.
+The student asked to run the whole project in one go. All runs are done, stages 0 to 4, and
+so is the fresh-eyes test. What is left is the student's part, see below.
 
 | stage | check | result |
 |---|---|---|
@@ -12,7 +12,8 @@ stage 4 are going on.
 | 1 | energy balance; mu within 2 % of NIST | passed |
 | 2 | G_L goes to 1/r^2; first curve on the published one | passed |
 | 3 | six radii: error at most 1 %, difference at most 3 % | passed |
-| 4 | seven changes, one at a time | running |
+| 4 | seven changes, one at a time | done, results closed until the predictions |
+| end | fresh-eyes test: a new session tries to break the main claim | not broken, 8 findings handled |
 
 The main figure is figures/g_L.png, the numbers are in results/stage3.json.
 
