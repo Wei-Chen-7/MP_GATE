@@ -1,0 +1,10 @@
+{
+  "photons_asked": 1000,
+  "photons_run": 1000,
+  "tracks": 1000,
+  "tracks_by_particle": {
+    "gamma": 1000
+  },
+  "steps": 2301,
+  "random_seed": 1
+}
