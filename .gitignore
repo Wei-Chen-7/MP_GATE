@@ -1,0 +1,27 @@
+# Python environment, made by setup.sh
+venv/
+__pycache__/
+*.pyc
+
+# Raw simulation output: large, and it can be made again
+output/
+*.mhd
+*.raw
+*.root
+*.npy
+*.npz
+
+# Geant4 data and downloaded packages
+geant4_data/
+geant4-data-*
+*.conda
+*.tar.gz
+
+# Papers are copyrighted (TG-43U1 for example): keep them on your own computer
+papers/
+*.pdf
+
+# Logs and editor files
+*.log
+.DS_Store
+.ipynb_checkpoints/
