@@ -4,6 +4,7 @@ Last update: 2026-12-26
 
 ## Where we are
 Stage 0 is done and its check passed: GATE 10.1.2 runs here, 1000 photons asked, 1000 ran.
+Pull request of stage 0: https://github.com/Wei-Chen-7/MP_GATE/pull/1
 Not finished: the 3 questions below have no answer yet.
 
 1. In figures/stage0.png, what happened to photon 1 at each corner and at the end? And to
@@ -20,8 +21,10 @@ Stage 1 (by Jan 3). The student starts, on paper, without opening ANSWERS.md:
 Then we note the predictions in LOG.md, and only then we run.
 
 ## What blocks us
-- There is no branch `main`, so no pull request is possible yet. Proposal: `main` starts at
-  the first commit (only the plan) and becomes the default branch. Waiting for a yes.
+- `main` exists now, but it was not the default branch on GitHub when this was written.
+  Claude may not change repository settings, so the student does it: Settings, then
+  "Default branch", choose `main`, Update. Until then a new session starts from the old
+  working branch. Every new session: check this first.
 - Before stage 2: the PDF of TG-43U1 (https://doi.org/10.1118/1.1646040), to check the
   photon energies. It stays out of the repository.
 

@@ -44,3 +44,11 @@ Facts only: commands, numbers, decisions. Newest entries at the end.
   2341 steps.
 - Energy left by photon 1 on its way: 2.505 + 0.885 + 26.610 = 30.000 keV.
 - Figure: figures/stage0.png.
+
+### Branches and pull request
+- The student said yes. `main` was created on GitHub from the first commit, 939e474 (only
+  the plan). So the pull request shows only the files of stage 0.
+- Claude tried to make `main` the default branch: refused (HTTP 403, repository settings
+  are not open to this session). The student has to do it on GitHub.
+- Pull request 1 opened, `claude/sharp-planck-h1g5xl` into `main`: 7 files, no conflict.
+  https://github.com/Wei-Chen-7/MP_GATE/pull/1
