@@ -100,3 +100,13 @@ Facts only: commands, numbers, decisions. Newest entries at the end.
   figures/stage2.png.
 - The published formula and the published table agree within 0.6 % from 0.5 to 5 cm. We compare
   with the formula, as the plan says.
+
+### Stage 3: 8 runs of 8e6 photons, seeds 1 to 8
+- Commands: `bash run.sh` does all of it: 8 times `seed.py --run N`, then `stage3.py`.
+- Error bar: spread between the 8 runs / sqrt(8). Each run is divided by its own 1 cm value.
+- Check at 0.5, 1.5, 2, 3, 4, 5 cm: passed at all six. Largest error 0.68 %. Differences from
+  the published curve: +0.5, -0.9, -0.1, -0.7, -1.1, -1.6 %. Numbers: results/stage3.json.
+- All 46 radii: largest error 0.90 %. One point is outside 3 %: 4.2 cm, -3.2 % with an error
+  of 0.7 %. It stays in the figure.
+- The number of runs for this figure (8) was fixed in run.sh before the first result.
+- Main figure: figures/g_L.png. All 46 radii: results/stage3.csv.

@@ -1,0 +1,65 @@
+{
+  "runs": 8,
+  "photons_per_run": 8000000,
+  "limit_error_percent": 1,
+  "limit_difference_percent": 3,
+  "checks": [
+    {
+      "r_cm": 0.5,
+      "g_L": 1.0816,
+      "error_percent": 0.5,
+      "published": 1.0761,
+      "difference_percent": 0.51,
+      "passed": true
+    },
+    {
+      "r_cm": 1.5,
+      "g_L": 0.9,
+      "error_percent": 0.58,
+      "published": 0.9079,
+      "difference_percent": -0.87,
+      "passed": true
+    },
+    {
+      "r_cm": 2.0,
+      "g_L": 0.8123,
+      "error_percent": 0.64,
+      "published": 0.8128,
+      "difference_percent": -0.06,
+      "passed": true
+    },
+    {
+      "r_cm": 3.0,
+      "g_L": 0.629,
+      "error_percent": 0.3,
+      "published": 0.6336,
+      "difference_percent": -0.72,
+      "passed": true
+    },
+    {
+      "r_cm": 4.0,
+      "g_L": 0.4767,
+      "error_percent": 0.68,
+      "published": 0.4821,
+      "difference_percent": -1.11,
+      "passed": true
+    },
+    {
+      "r_cm": 5.0,
+      "g_L": 0.3558,
+      "error_percent": 0.67,
+      "published": 0.3615,
+      "difference_percent": -1.57,
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "all_radii": {
+    "points": 46,
+    "largest_error_percent": 0.9,
+    "largest_difference_percent": 3.16,
+    "radii_outside_3_percent_cm": [
+      4.2
+    ]
+  }
+}
